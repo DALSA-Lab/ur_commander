@@ -1,4 +1,11 @@
-from ur_commander import KeyboardURRobot
+from ur_commander import KeyboardControl, URRobot
 
-robot = KeyboardURRobot("192.168.1.102")
-robot.control_tcp_with_keyboard()
+
+def main() -> None:
+	robot = URRobot("192.168.1.102")
+	keyboard_control = KeyboardControl(robot)
+	keyboard_control.control_tcp_with_keyboard()
+
+
+if __name__ == "__main__":
+	main()

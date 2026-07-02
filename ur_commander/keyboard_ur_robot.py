@@ -29,36 +29,24 @@ import keyboard
 from .ur_robot import URRobot
 
 
-class KeyboardURRobot(URRobot):
+class KeyboardControl:
     """
-    Extended Universal Robot control class with additional custom functionality.
+    Keyboard teleoperation controller for a URRobot instance.
 
-    This class inherits from URRobot and adds custom control methods like
-    keyboard-based TCP control. It maintains all the functionality of the
-    parent class while adding new interactive control methods.
-
-    Parameters
-    ----------
-    ip : str
-        The IP address of the UR robot to connect to.
-
-    Notes
-    -----
-    This class extends the base URRobot class to provide more user-friendly
-    and interactive control methods, particularly suited for testing and
-    development scenarios.
+    This class wraps an existing URRobot object and adds keyboard-driven TCP
+    control without changing the transport or motion logic in URRobot itself.
     """
 
-    def __init__(self, ip: str) -> None:
+    def __init__(self, robot: URRobot) -> None:
         """
-        Initialize the KeyboardURRobot with the given IP address.
+        Initialize the KeyboardControl with the given URRobot instance.
 
         Parameters
         ----------
-        ip : str
-            The IP address of the UR robot to connect to.
+        robot : URRobot
+            An instance of the URRobot class to control.
         """
-        super().__init__(ip)
+        self.robot = robot
 
     def control_tcp_with_keyboard(
         self,
@@ -68,6 +56,7 @@ class KeyboardURRobot(URRobot):
         t: float = 0.5,
         waypoints_filename: str = "waypoints.json",
     ) -> None:
+   
         """
         Control the robot's Tool Center Point (TCP) using keyboard input.
 
@@ -163,15 +152,15 @@ class KeyboardURRobot(URRobot):
             if keyboard.is_pressed("x"):
                 rz -= angular_speed
             if keyboard.is_pressed("l"):
-                super().save_current_joint_and_task_space_data(waypoints_filename)
+                self.robot.save_current_joint_and_task_space_data(waypoints_filename)
             if keyboard.is_pressed("esc"):
                 print("Exiting control loop.")
                 break
 
             xd = [vx, vy, vz, rx, ry, rz]
             if xd:
-                self.speedl(xd, a, t, blocking=False)
+                self.robot.speedl(xd, a, t, blocking=False)
             else:
-                self.speedl([0, 0, 0, 0, 0, 0], a, t, blocking=False)
+                self.robot.speedl([0, 0, 0, 0, 0, 0], a, t, blocking=False)
 
             time.sleep(0.1)
