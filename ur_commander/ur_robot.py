@@ -27,6 +27,7 @@ import socket
 import struct
 import time
 from typing import List, Tuple, Union
+import keyboard
 
 from .kinematics_types import JointPositions, TaskPose
 from .logger_config import setup_logger

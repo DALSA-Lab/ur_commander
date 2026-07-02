@@ -4,12 +4,12 @@ import sys
 parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(parent_dir)
 
-from ur_commander import CustomURRobot, URRobot
+from ur_commander import KeyboardURRobot, URRobot
 from ur_commander.utilities import load_joint_positions_and_tool_pose_data
 
 # PART 1: Record waypoints using keyboard control
 # Initialize robot with custom keyboard control capabilities
-robot = CustomURRobot("192.168.1.102")  # Connect to robot at specified IP
+robot = KeyboardURRobot("192.168.1.102")  # Connect to robot at specified IP
 # Start keyboard control mode:
 # - Use keyboard to move the robot
 # - Press 'l' to record current position as a waypoint
