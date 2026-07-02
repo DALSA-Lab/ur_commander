@@ -8,7 +8,7 @@ import textwrap
 from .ur_robot import URRobot
 
 
-class RobotiqURRobot(URRobot):
+class URRobotWithRobotiqGripper(URRobot):
     """
     Universal Robot controller extended with Robotiq gripper commands.
 
@@ -65,6 +65,3 @@ class RobotiqURRobot(URRobot):
     @staticmethod
     def gripper_mm_to_pos(mm: float, max_mm: float = 145.0) -> int:
         return round((1 - mm / max_mm) * 255)
-
-
-RobotiqGripper = RobotiqURRobot

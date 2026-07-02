@@ -4,7 +4,7 @@ UR Commander package initialization.
 
 from .keyboard_ur_robot import KeyboardControl
 from .kinematics_types import JointPositions, TaskPose
-from .robotiq_gripper import RobotiqGripper, RobotiqURRobot
+from .ur_robot_with_robotiq_gripper import URRobotWithRobotiqGripper
 from .robot_modes import ROBOT_MODES
 from .ur_robot import URRobot
 
@@ -18,8 +18,7 @@ __all__ = [
     "URRobot",
     "KeyboardControl",
     "KeyboardURRobot",
-    "RobotiqURRobot",
-    "RobotiqGripper",
+    "URRobotWithRobotiqGripper",
     "JointPositions",
     "TaskPose",
     "ROBOT_MODES",

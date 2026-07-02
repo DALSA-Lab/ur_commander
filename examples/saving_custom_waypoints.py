@@ -9,12 +9,14 @@ from ur_commander.utilities import load_joint_positions_and_tool_pose_data
 
 # PART 1: Record waypoints using keyboard control
 # Initialize robot with custom keyboard control capabilities
-robot = KeyboardURRobot("192.168.1.102")  # Connect to robot at specified IP
+robot = URRobot("192.168.1.102")
+keyboard_control = KeyboardURRobot(robot)  # Connect to robot at specified IP
+
 # Start keyboard control mode:
 # - Use keyboard to move the robot
 # - Press 'l' to record current position as a waypoint
 # - Press 'esc' to finish recording and save waypoints to file
-robot.control_tcp_with_keyboard(waypoints_filename="examples/custom_waypoints.json")
+keyboard_control.control_tcp_with_keyboard(waypoints_filename="examples/custom_waypoints.json")
 
 # PART 2: Execute recorded waypoints
 # Initialize a new robot instance for executing the saved path
