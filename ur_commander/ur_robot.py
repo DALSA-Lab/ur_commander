@@ -145,8 +145,8 @@ class URRobot:
 
     def movej(
         self,
-        positions: Union[JointPositions, TaskPose],
-        a: float = 1.2,
+        positions: Union[JointPositions, TaskPose, List[float]],
+        a: float = 0.8,
         v: float = 0.5,
         blocking: bool = True,
         timeout: float = 30,
@@ -156,12 +156,12 @@ class URRobot:
 
         Parameters
         ----------
-        positions : Union[JointPositions, TaskPose]
+        positions : Union[JointPositions, TaskPose, List[float]]
             Either joint positions or task pose target.
-            If JointPositions: 6 joint angles in radians
+            If JointPositions/List[float]: 6 joint angles in radians
             If TaskPose: [X, Y, Z, Rx, Ry, Rz] pose
         a : float, optional
-            Joint acceleration in rad/s^2, by default 1.2
+            Joint acceleration in rad/s^2, by default 0.8
         v : float, optional
             Joint velocity in rad/s, by default 0.5
         blocking : bool, optional
@@ -173,6 +173,7 @@ class URRobot:
         -----
         The 'p' prefix is automatically added if positions is of type TaskPose
         """
+        positions = JointPositions(positions) if isinstance(positions, list) else positions
         prefix = "p" if isinstance(positions, TaskPose) else ""
         command = f"{prefix}{positions}"
         try:
@@ -196,9 +197,9 @@ class URRobot:
 
     def movel(
         self,
-        positions: Union[TaskPose, JointPositions],
-        a: float = 1.2,
-        v: float = 0.25,
+        positions: Union[TaskPose, JointPositions, List[float]],
+        a: float = 0.1,
+        v: float = 0.2,
         blocking: bool = True,
         timeout: float = 30,
     ) -> None:
@@ -207,14 +208,14 @@ class URRobot:
 
         Parameters
         ----------
-        positions : Union[TaskPose, JointPositions]
+        positions : Union[TaskPose, JointPositions, List[float]]
             Either task pose or joint positions target.
-            If TaskPose: [X, Y, Z, Rx, Ry, Rz] pose
+            If TaskPose/List[float]: [X, Y, Z, Rx, Ry, Rz] pose
             If JointPositions: 6 joint angles in radians
         a : float, optional
-            Tool acceleration in m/s^2, by default 1.2
+            Tool acceleration in m/s^2, by default 0.1
         v : float, optional
-            Tool velocity in m/s, by default 0.25
+            Tool velocity in m/s, by default 0.2
         blocking : bool, optional
             Whether to block until motion is complete, by default True
         timeout : float, optional
@@ -224,6 +225,7 @@ class URRobot:
         -----
         The 'p' prefix is automatically added if positions is of type TaskPose
         """
+        positions = TaskPose(positions) if isinstance(positions, list) else positions
         prefix = "p" if isinstance(positions, TaskPose) else ""
         command = f"{prefix}{positions}"
         try:

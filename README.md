@@ -27,10 +27,11 @@ robot = URRobot("192.168.1.102")
 
 # Move in Cartesian space
 pose = TaskPose([0.4, 0.0, 0.5, 0, 3.14, 0])  # [x, y, z, rx, ry, rz]
-robot.movel(pose, blocking=True)
+robot.movel(pose)
 
 # Move in joint space
-robot.movej([0, -1.57, 0, -1.57, 0, 0], blocking=True)
+pose = JointPositions([0, -1.57, 0, -1.57, 0, 0])
+robot.movej(pose)
 
 from ur_commander import RobotiqURRobot
 
